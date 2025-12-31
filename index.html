@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Sam 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    background-color: #ffe6f0;
+    font-family: 'Trebuchet MS', 'Comic Sans MS', cursive;
+    overflow-x: hidden;
+}
+
+/* Kalbe basma ekranı */
+#startHeart {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 120px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+    z-index: 10;
+    text-align: center;
+}
+
+.tapText {
+    font-size: 18px;
+    color: #d63384;
+    margin-top: 10px;
+}
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* İçerik */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+    text-align: center;
+    animation: fadeUp 2s ease;
+}
+
+h1 {
+    font-size: 60px;
+    color: #d63384;
+    margin-bottom: 30px;
+}
+
+.text {
+    font-size: 22px;
+    color: #d63384;
+    line-height: 1.8;
+}
+
+/* Video */
+.video-box {
+    margin-top: 40px;
+}
+
+video {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* İmza */
+.signature {
+    position: fixed;
+    right: 15px;
+    top: 50%;
+    transform: rotate(90deg) translateY(-50%);
+    font-size: 18px;
+    color: #d63384;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+/* Kalpler */
+.heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 22px;
+    color: #d63384;
+    animation: float 8s infinite ease-in;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0.6; }
+    100% { transform: translateY(-1000px); opacity: 0; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Müzik -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 💓 Başlatan Kalp -->
+<div id="startHeart" onclick="startMusic()">
+    🤍
+    <div class="tapText">Tap the heart 🤍</div>
+</div>
+
+<!-- 🤍 Uçan kalpler -->
+<script>
+for (let i = 0; i < 40; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+    <h1>For My Sam 🤍</h1>
+
+    <div class="text">
+        My loveeee...<br><br>
+
+        I love you so much.. I'm so happy that we're entering the new year together...  
+        I always want to be with you... Forever.  
+        I want to spend all the years together.  
+        Let's always be happy and together...<br><br>
+
+        I'm so excited for you to come here...  
+        I'm waiting for you.  
+        The thought of entering the first month of the new year with you  
+        and celebrating my birthday with you is so perfect...<br><br>
+
+        No one celebrated my birthday except my family...  
+        But now you are here.  
+        And I'm so happy...<br><br>
+
+        Thank you for making this year so beautiful.  
+        You brightened and beautified my life, my love...  
+        You deserve the best of everything and I will give everything  
+        to make you happy.<br><br>
+
+        I will make you better.  
+        You won't be able to think of anything but happiness and peace...  
+        I always love you and I will always love you.<br><br>
+
+        Happy New Year...  
+        Let's celebrate every year together.  
+        Together... with love... 🤍
+    </div>
+
+    <div class="video-box">
+        <video controls>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<div class="signature">
+    Mrs. Sam Schmidt. Ceren...
+</div>
+
+<script>
+function startMusic() {
+    document.getElementById("bgMusic").play();
+    document.getElementById("startHeart").style.display = "none";
+}
+</script>
+
+</body>
+</html>
